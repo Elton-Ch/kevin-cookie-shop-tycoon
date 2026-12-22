@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kevin’s Cookie Shop Tycoon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar"><div class="brand"><span class="cookie" aria-hidden="true">🍪</span><div>Kevin’s Cookie Shop <div class="subtitle">TYCOON</div></div></div><button class="secondary" id="restart">New game</button></div></header>
+<main>
+<div class="hero"><div><div class="eyebrow">Your neighborhood bakery</div><h1>Make today sweet.</h1><p>Bake, sell and grow your cookie business over 30 days.</p></div><div style="width:190px"><div class="label" id="progressText">Day 1 of 30</div><div class="progress"><div id="progressFill" style="width:0%"></div></div></div></div>
+<div id="finish" class="finish hidden" role="status"></div>
+<div class="stats"><div class="card stat"><div class="label">Cash on hand</div><div class="value" id="cash">$100.00</div></div><div class="card stat"><div class="label">Cookies sold</div><div class="value" id="sold">0</div></div><div class="card stat"><div class="label">Total profit</div><div class="value" id="profit">$0.00</div></div></div>
+<section class="card shop-card">
+  <div class="shop-heading"><div><h2>Shop floor</h2><p id="shopStatus" role="status">Ready to welcome customers.</p></div><span class="shop-count" id="shopCount">0 cookies sold today</span></div>
+  <div class="shop-scene" aria-hidden="true">
+    <div class="shop-window"><span>KEVIN'S</span><span>COOKIE SHOP</span></div>
+    <div class="shop-door">ENTRANCE</div>
+    <div class="shop-counter"><div class="cookie-tray">&#127850; &#127850; &#127850;</div><span>FRESH COOKIES</span></div>
+    <div class="shop-floor"></div>
+    <div id="customers" class="customers"></div>
+  </div>
+</section>
+<div class="layout"><section class="card"><h2>Plan your day</h2><p>Set up your shop before opening.</p>
+<form id="plan"><label for="quantity">Cookies to bake</label><input type="number" id="quantity" min="0" max="10000" step="1" value="60" required><small>Ingredients cost $0.50 per cookie. Unsold cookies expire overnight.</small>
+<label for="price">Price per cookie ($)</label><input type="number" id="price" min="0.01" max="100" step=".01" value="1.50" required><small>Lower prices attract more customers.</small>
+<label for="ads">Advertising budget ($)</label><input type="number" id="ads" min="0" max="1000000" step=".01" value="10.00" required><small>Advertising increases demand, with diminishing returns.</small>
+<div class="total"><span>Today's expenses</span><span id="cost">$40.00</span></div><button id="open" type="submit">Open shop →</button><div class="notice" id="notice" aria-live="polite"></div></form></section>
+<section class="card summary"><h2>Daily results</h2><p id="resultCaption">Your sales report will appear here.</p><div id="empty" class="empty"><div class="cookie" aria-hidden="true">🍪</div><strong>Ready for your first customer?</strong><p>Open your shop to see how the day goes.</p></div><div id="results" class="rows hidden" aria-live="polite"></div></section></div>
+<section class="card history"><h2>Shop history</h2><p>Track your progress throughout the month.</p><table><thead><tr><th>Day</th><th>Baked</th><th>Sold</th><th>Revenue</th><th>Expenses</th><th>Profit</th><th>Cash</th></tr></thead><tbody id="history"><tr><td colspan="7" style="text-align:center;color:#74665a">No completed days yet.</td></tr></tbody></table></section>
+</main><footer>Kevin’s Cookie Shop Tycoon · 30 days, one sweet business.</footer>
+<script src="game.js"></script>
+</body>
+</html>
+
+
