@@ -20,3 +20,4 @@
 @keyframes customer-visit{0%{left:-8%;opacity:0;transform:translateY(0)}10%{opacity:1}42%,60%{left:72%;opacity:1;transform:translateY(-3px)}90%{opacity:1}100%{left:105%;opacity:0;transform:translateY(0)}}
 @keyframes cookie-purchase{0%,47%{opacity:0;transform:scale(.3)}52%,100%{opacity:1;transform:scale(1)}}
 @media(max-width:480px){.shop-heading{align-items:flex-start;flex-direction:column}.shop-scene{height:170px}.shop-door{font-size:7px}}
+.upgrade-section{margin-top:20px}.upgrade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}.upgrade-option{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fffaf2}.upgrade-option h3{margin:0;font-size:17px}.upgrade-option p{flex:1;font-size:14px}.upgrade-option button{font-size:14px}
