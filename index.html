@@ -23,11 +23,19 @@
   </div>
 </section>
 <div class="layout"><section class="card"><h2>Plan your day</h2><p>Set up your shop before opening.</p>
-<form id="plan"><label for="quantity">Cookies to bake</label><input type="number" id="quantity" min="0" max="10000" step="1" value="60" required><small>Ingredients cost $0.50 per cookie. Unsold cookies expire overnight.</small>
+<form id="plan"><label for="quantity">Cookies to bake</label><input type="number" id="quantity" min="0" max="10000" step="1" value="60" required><small>Ingredients cost <span id="ingredientCost">$0.50</span> per cookie. Unsold cookies expire overnight.</small>
 <label for="price">Price per cookie ($)</label><input type="number" id="price" min="0.01" max="100" step=".01" value="1.50" required><small>Lower prices attract more customers.</small>
 <label for="ads">Advertising budget ($)</label><input type="number" id="ads" min="0" max="1000000" step=".01" value="10.00" required><small>Advertising increases demand, with diminishing returns.</small>
 <div class="total"><span>Today's expenses</span><span id="cost">$40.00</span></div><button id="open" type="submit">Open shop →</button><div class="notice" id="notice" aria-live="polite"></div></form></section>
 <section class="card summary"><h2>Daily results</h2><p id="resultCaption">Your sales report will appear here.</p><div id="empty" class="empty"><div class="cookie" aria-hidden="true">🍪</div><strong>Ready for your first customer?</strong><p>Open your shop to see how the day goes.</p></div><div id="results" class="rows hidden" aria-live="polite"></div></section></div>
+<section class="card upgrade-section"><h2>Shop upgrades</h2><p>Invest in permanent improvements before opening each day.</p>
+  <div class="upgrade-grid">
+    <div class="upgrade-option"><h3>Better oven</h3><p>Reduce ingredient cost to $0.35 per cookie.</p><button id="oven" type="button">Buy for $45.00</button></div>
+    <div class="upgrade-option"><h3>Larger storefront</h3><p>Increase walk-in demand by 50%.</p><button id="storefront" type="button">Buy for $70.00</button></div>
+    <div class="upgrade-option"><h3>Improved advertising</h3><p>Increase customers from advertising by 60%.</p><button id="marketing" type="button">Buy for $55.00</button></div>
+  </div>
+  <div class="row"><span>Upgrades purchased today (already paid)</span><strong id="upgradeSpend">$0.00</strong></div>
+</section>
 <section class="card history"><h2>Shop history</h2><p>Track your progress throughout the month.</p><table><thead><tr><th>Day</th><th>Baked</th><th>Sold</th><th>Revenue</th><th>Expenses</th><th>Profit</th><th>Cash</th></tr></thead><tbody id="history"><tr><td colspan="7" style="text-align:center;color:#74665a">No completed days yet.</td></tr></tbody></table></section>
 </main><footer>Kevin’s Cookie Shop Tycoon · 30 days, one sweet business.</footer>
 <script src="game.js"></script>
