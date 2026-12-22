@@ -18,3 +18,7 @@ Click Open shop to see your sales, expenses, profit, and remaining cash. Review 
 Refreshing the page or clicking New game resets progress.
 
 Customers visit the animated shop floor during each day. Busier days show more visitors, with a maximum of 12 animated customers representing the total sales.
+
+## Shop upgrades
+
+Buy permanent improvements before opening for the day: a better oven ($45) reduces ingredient cost to $0.35, a larger storefront ($70) increases walk-in demand by 50%, and improved advertising ($55) increases advertising-driven demand by 60%. Purchases are deducted immediately and included in the day's expense report. Each upgrade can be purchased once per game.
