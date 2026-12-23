@@ -23,7 +23,8 @@
   </div>
 </section>
 <div class="layout"><section class="card"><h2>Plan your day</h2><p>Set up your shop before opening.</p>
-<form id="plan"><label for="quantity">Cookies to bake</label><input type="number" id="quantity" min="0" max="10000" step="1" value="60" required><small>Ingredients cost $0.50 per cookie. Unsold cookies expire overnight.</small>
+<form id="plan"><label for="variety">Cookie variety</label><select id="variety" required><option value="classic">Chocolate chip · $0.50 ingredients</option><option value="oatmeal">Oatmeal raisin · $0.40 ingredients</option><option value="double">Double chocolate · $0.75 ingredients</option><option value="macadamia">White chocolate macadamia · $1.00 ingredients</option></select><small>Choose your specialty for the day. Prices are adjustable.</small>
+<label for="quantity">Cookies to bake</label><input type="number" id="quantity" min="0" max="10000" step="1" value="60" required><small id="ingredientCost">Ingredients cost $0.50 per cookie. Unsold cookies expire overnight.</small>
 <label for="price">Price per cookie ($)</label><input type="number" id="price" min="0.01" max="100" step=".01" value="1.50" required><small>Lower prices attract more customers.</small>
 <label for="ads">Advertising budget ($)</label><input type="number" id="ads" min="0" max="1000000" step=".01" value="10.00" required><small>Advertising increases demand, with diminishing returns.</small>
 <div class="total"><span>Today's expenses</span><span id="cost">$40.00</span></div><button id="open" type="submit">Open shop →</button><div class="notice" id="notice" aria-live="polite"></div></form></section>

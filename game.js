@@ -3,13 +3,20 @@ const $ = id => document.getElementById(id);
 const money = cents => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
 let cash=10000, day=1, totalSold=0, history=[];
 let serving = false;
-const inputs=['quantity','price','ads'].map($);
+const varieties = {
+  classic: {name: 'Chocolate chip', cost: 50, price: 150, popularity: 1},
+  oatmeal: {name: 'Oatmeal raisin', cost: 40, price: 125, popularity: .9},
+  double: {name: 'Double chocolate', cost: 75, price: 225, popularity: .85},
+  macadamia: {name: 'White chocolate macadamia', cost: 100, price: 300, popularity: .65}
+};
+const inputs=['variety','quantity','price','ads'].map($);
 function readPlan(){
-  return {quantity:Number($('quantity').value),price:Math.round(Number($('price').value)*100),ads:Math.round(Number($('ads').value)*100)};
+  return {variety:varieties[$('variety').value],quantity:Number($('quantity').value),price:Math.round(Number($('price').value)*100),ads:Math.round(Number($('ads').value)*100)};
 }
 function refresh(){
   const plan=readPlan();
-  const cost=plan.quantity*50+plan.ads;
+  const cost=plan.quantity*plan.variety.cost+plan.ads;
+  $('ingredientCost').textContent='Ingredients cost '+money(plan.variety.cost)+' per cookie. Unsold cookies expire overnight.';
   const valid=inputs.every(input=>input.validity.valid);
   $('cost').textContent=valid?money(cost):'—';
   $('notice').textContent=day<=30&&valid&&cost>cash?'You need '+money(cost-cash)+' more to afford this plan.':'';
@@ -72,11 +79,11 @@ function resultRow(label,value,style=''){
 $('plan').addEventListener('submit',async event=>{
   event.preventDefault();
   if(serving||day>30||!event.target.checkValidity())return;
-  const {quantity,price,ads}=readPlan();
-  const expenses=quantity*50+ads;
+  const {variety,quantity,price,ads}=readPlan();
+  const expenses=quantity*variety.cost+ads;
   if(expenses>cash)return;
-  const priceFactor=Math.pow(150/Math.max(price,25),.9);
-  const demand=Math.max(0,Math.round((38+Math.sqrt(ads/100)*9)*priceFactor*(.8+Math.random()*.4)));
+  const priceFactor=Math.pow(variety.price/Math.max(price,25),.9);
+  const demand=Math.max(0,Math.round((38+Math.sqrt(ads/100)*9)*variety.popularity*priceFactor*(.8+Math.random()*.4)));
   const sold=Math.min(quantity,demand);
   const revenue=sold*price;
   const profit=revenue-expenses;
@@ -88,19 +95,23 @@ $('plan').addEventListener('submit',async event=>{
   $('open').textContent = 'Open shop';
   cash+=profit;
   totalSold+=sold;
-  const record={day,quantity,sold,revenue,expenses,profit,cash};
+  const record={day,variety:variety.name,quantity,sold,revenue,expenses,profit,cash};
   history.push(record);
   $('empty').classList.add('hidden');
   $('results').classList.remove('hidden');
   $('resultCaption').textContent='Day '+day+' · Shop closed';
-  $('results').innerHTML=resultRow('Cookies sold',sold+' / '+quantity)+resultRow('Unsold cookies',quantity-sold)+resultRow('Revenue',money(revenue))+resultRow('Expenses',money(expenses))+resultRow('Profit',money(profit),profit>=0?'positive':'negative')+resultRow('Remaining cash',money(cash));
-  $('history').innerHTML=history.slice().reverse().map(r=>'<tr><td>'+r.day+'</td><td>'+r.quantity+'</td><td>'+r.sold+'</td><td>'+money(r.revenue)+'</td><td>'+money(r.expenses)+'</td><td class="'+(r.profit>=0?'positive':'negative')+'">'+money(r.profit)+'</td><td>'+money(r.cash)+'</td></tr>').join('');
+  $('results').innerHTML=resultRow('Variety',variety.name)+resultRow('Cookies sold',sold+' / '+quantity)+resultRow('Unsold cookies',quantity-sold)+resultRow('Revenue',money(revenue))+resultRow('Expenses',money(expenses))+resultRow('Profit',money(profit),profit>=0?'positive':'negative')+resultRow('Remaining cash',money(cash));
+  $('history').innerHTML=history.slice().reverse().map(r=>'<tr><td>'+r.day+'<small>'+r.variety+'</small></td><td>'+r.quantity+'</td><td>'+r.sold+'</td><td>'+money(r.revenue)+'</td><td>'+money(r.expenses)+'</td><td class="'+(r.profit>=0?'positive':'negative')+'">'+money(r.profit)+'</td><td>'+money(r.cash)+'</td></tr>').join('');
   day++;
   if(day>30){
     $('finish').classList.remove('hidden');
     $('finish').innerHTML='<strong>Congratulations! Your 30-day run is complete.</strong><br>You sold '+totalSold.toLocaleString()+' cookies and finished with '+money(cash)+'. Your total profit was '+money(cash-10000)+'.';
     $('open').textContent='Shop closed';
   }
+  refresh();
+});
+$('variety').addEventListener('change',()=>{
+  $('price').value=(varieties[$('variety').value].price/100).toFixed(2);
   refresh();
 });
 inputs.forEach(input=>input.addEventListener('input',refresh));
